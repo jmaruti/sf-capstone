@@ -1,0 +1,7 @@
+*.key
+*.pem
+*.crt
+.sf/
+.sfdx/
+deploy-result.json
+node_modules/

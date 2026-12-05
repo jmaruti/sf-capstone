@@ -1,0 +1,9 @@
+# Never bake credentials or local state into the image
+*.key
+*.pem
+*.crt
+.sf/
+.sfdx/
+deploy-result.json
+node_modules/
+.git/
