@@ -1,0 +1,163 @@
+{
+  "status": 0,
+  "result": {
+    "checkOnly": true,
+    "completedDate": "2026-12-05T02:51:47.000Z",
+    "createdBy": "0052S00000BN2yL",
+    "createdByName": "Jay Jaganathan",
+    "createdDate": "2026-12-05T02:51:39.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-05T02:51:44.000Z",
+          "deleted": false,
+          "fileName": "classes/HelloCapstone.cls",
+          "fullName": "HelloCapstone",
+          "id": "01pg800000HvUlxAAF",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "ApexClass",
+          "created": true,
+          "createdDate": "2026-12-05T02:51:44.000Z",
+          "deleted": false,
+          "fileName": "classes/HelloCapstoneTest.cls",
+          "fullName": "HelloCapstoneTest",
+          "id": "01pg800000HvUlyAAF",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-12-05T02:51:44.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "codeCoverage": [
+          {
+            "id": "01pg800000HvUlxAAF",
+            "locationsCovered": [
+              {
+                "column": "0",
+                "line": "2",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "3",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "4",
+                "numExecutions": "0",
+                "time": "-1.0"
+              },
+              {
+                "column": "0",
+                "line": "6",
+                "numExecutions": "0",
+                "time": "-1.0"
+              }
+            ],
+            "name": "HelloCapstone",
+            "namespace": null,
+            "numLocations": 4,
+            "numLocationsNotCovered": 0,
+            "type": "Class",
+            "dmlInfo": [],
+            "locationsNotCovered": [],
+            "methodInfo": [],
+            "soqlInfo": [],
+            "soslInfo": []
+          }
+        ],
+        "failures": [
+          {
+            "id": "01pg800000HvUlyAAF",
+            "message": "System.AssertException: Assertion Failed: Expected: Hi, Sasi!, Actual: Hello, Sasi!",
+            "methodName": "greetReturnsMessage",
+            "name": "HelloCapstoneTest",
+            "namespace": null,
+            "packageName": "HelloCapstoneTest",
+            "stackTrace": "Class.HelloCapstoneTest.greetReturnsMessage: line 6, column 1",
+            "time": 95,
+            "type": "Class"
+          }
+        ],
+        "numFailures": 1,
+        "numTestsRun": 2,
+        "successes": [
+          {
+            "id": "01pg800000HvUlyAAF",
+            "methodName": "greetRejectsBlankName",
+            "name": "HelloCapstoneTest",
+            "namespace": null,
+            "time": 71
+          }
+        ],
+        "totalTime": 208,
+        "codeCoverageWarnings": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0Afg800000Oo8arCAB",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-12-05T02:51:47.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 2,
+    "numberComponentsTotal": 2,
+    "numberFiles": "6",
+    "numberTestErrors": 1,
+    "numberTestsCompleted": 1,
+    "numberTestsTotal": 2,
+    "rollbackOnError": true,
+    "runTestsEnabled": true,
+    "startDate": "2026-12-05T02:51:43.000Z",
+    "status": "Failed",
+    "success": false,
+    "zipSize": "1351",
+    "deployExtensionResults": [],
+    "files": [
+      {
+        "fullName": "HelloCapstone",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "/workspace/force-app/main/default/classes/HelloCapstone.cls"
+      },
+      {
+        "fullName": "HelloCapstone",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "/workspace/force-app/main/default/classes/HelloCapstone.cls-meta.xml"
+      },
+      {
+        "fullName": "HelloCapstoneTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "/workspace/force-app/main/default/classes/HelloCapstoneTest.cls"
+      },
+      {
+        "fullName": "HelloCapstoneTest",
+        "type": "ApexClass",
+        "state": "Created",
+        "filePath": "/workspace/force-app/main/default/classes/HelloCapstoneTest.cls-meta.xml"
+      }
+    ]
+  },
+  "warnings": []
+}

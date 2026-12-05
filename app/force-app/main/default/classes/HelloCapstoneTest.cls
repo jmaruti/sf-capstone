@@ -1,5 +1,6 @@
 @IsTest
 private class HelloCapstoneTest {
+    
     @IsTest
     static void greetReturnsMessage() {
         Assert.areEqual('Hello, Sasi!', HelloCapstone.greet('  Sasi '));
@@ -14,4 +15,5 @@ private class HelloCapstoneTest {
             Assert.areEqual('name is required', e.getMessage());
         }
     }
+
 }

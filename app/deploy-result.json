@@ -1,0 +1,15 @@
+{
+  "name": "FailedValidationError",
+  "message": "Failed to validate the deployment (0Afg800000Oo8arCAB). Due To:\nHelloCapstoneTest.greetReturnsMessage - System.AssertException: Assertion Failed: Expected: Hi, Sasi!, Actual: Hello, Sasi!",
+  "exitCode": 1,
+  "context": "DeployMetadataValidate",
+  "data": {
+    "deployId": "0Afg800000Oo8arCAB"
+  },
+  "stack": "FailedValidationError: Failed to validate the deployment (0Afg800000Oo8arCAB). Due To:\nHelloCapstoneTest.greetReturnsMessage - System.AssertException: Assertion Failed: Expected: Hi, Sasi!, Actual: Hello, Sasi!\n    at SfCommandError.from (file:///usr/local/lib/node_modules/@salesforce/cli/node_modules/@salesforce/sf-plugins-core/lib/SfCommandError.js:48:16)\n    at DeployMetadataValidate.catch (file:///usr/local/lib/node_modules/@salesforce/cli/node_modules/@salesforce/sf-plugins-core/lib/sfCommand.js:333:47)\n    at DeployMetadataValidate._run (/usr/local/lib/node_modules/@salesforce/cli/node_modules/@oclif/core/lib/command.js:187:29)\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async Config.runCommand (/usr/local/lib/node_modules/@salesforce/cli/node_modules/@oclif/core/lib/config/config.js:396:25)\n    at async run (/usr/local/lib/node_modules/@salesforce/cli/node_modules/@oclif/core/lib/main.js:95:16)\n    at async execute (/usr/local/lib/node_modules/@salesforce/cli/node_modules/@oclif/core/lib/execute.js:31:24)\n    at async file:///usr/local/lib/node_modules/@salesforce/cli/bin/run.js:15:1",
+  "cause": "undefined",
+  "warnings": [],
+  "code": "FailedValidationError",
+  "status": 1,
+  "commandName": "DeployMetadataValidate"
+}
