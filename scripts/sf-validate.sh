@@ -13,6 +13,7 @@ log() {
 : "${SF_CLIENT_ID:?SF_CLIENT_ID is required}"
 : "${SF_USERNAME:?SF_USERNAME is required}"
 : "${SF_JWT_KEY_FILE:?SF_JWT_KEY_FILE is required}"
+
 SF_INSTANCE_URL="${SF_INSTANCE_URL:-https://login.salesforce.com}"
 SF_SOURCE_DIR="${SF_SOURCE_DIR:-force-app}"
 SF_TEST_LEVEL="${SF_TEST_LEVEL:-RunLocalTests}"
