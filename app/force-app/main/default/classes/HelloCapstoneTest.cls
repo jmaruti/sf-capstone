@@ -3,7 +3,7 @@ private class HelloCapstoneTest {
     
     @IsTest
     static void greetReturnsMessage() {
-        Assert.areEqual('Hello, Sasi!', HelloCapstone.greet('  Sasi '));
+        Assert.areEqual('Hi, Sasi!', HelloCapstone.greet('  Sasi '));
     }
 
     @IsTest
