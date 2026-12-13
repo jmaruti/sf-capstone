@@ -1,0 +1,73 @@
+# Runs the Salesforce validation on every pull request to main.
+name: Salesforce Validate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:   # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: read       # least privilege: the job only reads the repo
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true   # a new push cancels the older run for the same branch
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v5
+
+      - name: Build Salesforce CLI image
+        run: docker build -t sf-cli:ci .
+
+      - name: Write JWT key to a temporary file
+        env:
+          SF_JWT_KEY: ${{ secrets.SF_JWT_KEY }}
+        run: |
+          install -m 600 /dev/null "$RUNNER_TEMP/server.key"
+          printf '%s\n' "$SF_JWT_KEY" > "$RUNNER_TEMP/server.key"
+
+      # The container runs as its built-in "node" user (ID 1000), but GitHub checks out
+      # files as the runner user (ID 1001). Hand the key and project folder to ID 1000
+      # so the container can read the key and write its result files.
+      - name: Give the container user access
+        run: |
+          sudo chown 1000:1000 "$RUNNER_TEMP/server.key"
+          sudo chown -R 1000:1000 "$GITHUB_WORKSPACE/app"
+
+      - name: Validate deployment
+        env:
+          SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
+          SF_USERNAME: ${{ secrets.SF_USERNAME }}
+          SF_INSTANCE_URL: ${{ secrets.SF_INSTANCE_URL }}
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/app":/workspace \
+            -v "$RUNNER_TEMP/server.key":/secrets/server.key:ro \
+            -e SF_CLIENT_ID \
+            -e SF_USERNAME \
+            -e SF_INSTANCE_URL \
+            -e SF_JWT_KEY_FILE=/secrets/server.key \
+            -e SF_TEST_LEVEL=RunSpecifiedTests \
+            -e SF_TESTS=HelloCapstoneTest \
+            sf-cli:ci sf-validate
+
+      - name: Upload validation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validation-results
+          path: |
+            app/deploy-result.json
+            app/deploy-report.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Remove JWT key
+        if: always()
+        run: sudo rm -f "$RUNNER_TEMP/server.key"
