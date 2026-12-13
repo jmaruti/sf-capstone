@@ -32,6 +32,14 @@ jobs:
           install -m 600 /dev/null "$RUNNER_TEMP/server.key"
           printf '%s\n' "$SF_JWT_KEY" > "$RUNNER_TEMP/server.key"
 
+      # The container runs as its built-in "node" user (ID 1000), but GitHub checks out
+      # files as the runner user (ID 1001). Hand the key and project folder to ID 1000
+      # so the container can read the key and write its result files.
+      - name: Give the container user access
+        run: |
+          sudo chown 1000:1000 "$RUNNER_TEMP/server.key"
+          sudo chown -R 1000:1000 "$GITHUB_WORKSPACE/app"
+
       - name: Validate deployment
         env:
           SF_CLIENT_ID: ${{ secrets.SF_CLIENT_ID }}
@@ -39,8 +47,6 @@ jobs:
           SF_INSTANCE_URL: ${{ secrets.SF_INSTANCE_URL }}
         run: |
           docker run --rm \
-            --user "$(id -u):$(id -g)" \
-            -e HOME=/tmp \
             -v "$GITHUB_WORKSPACE/app":/workspace \
             -v "$RUNNER_TEMP/server.key":/secrets/server.key:ro \
             -e SF_CLIENT_ID \
@@ -64,4 +70,4 @@ jobs:
 
       - name: Remove JWT key
         if: always()
-        run: rm -f "$RUNNER_TEMP/server.key"
+        run: sudo rm -f "$RUNNER_TEMP/server.key"
